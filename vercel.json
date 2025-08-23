@@ -1,6 +1,6 @@
 {
-  "buildCommand": "npm ci --omit=optional --no-optional && npm run build",
-  "installCommand": "npm ci --omit=optional --no-optional",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci --omit=optional",
   "framework": "vite",
   "builds": [
     {
@@ -18,7 +18,6 @@
     }
   ],
   "env": {
-    "NODE_ENV": "production",
-    "NPM_CONFIG_OPTIONAL": "false"
+    "NODE_ENV": "production"
   }
 }
