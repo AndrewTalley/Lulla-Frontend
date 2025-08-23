@@ -10,7 +10,8 @@
 		"lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
 		"tailwind:init": "tailwindcss init -p",
 		"tailwind:build": "tailwindcss -i ./src/index.css -o ./dist/index.css --minify",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"postinstall": "node -e \"try { require('@rollup/rollup-linux-x64-gnu') } catch(e) { console.log('Rollup module not found, continuing...') }\""
 	},
 	"dependencies": {
 		"chart.js": "^4.5.0",
@@ -21,6 +22,7 @@
 		"react-router-dom": "^6.8.1"
 	},
 	"devDependencies": {
+		"@rollup/rollup-linux-x64-gnu": "4.9.5",
 		"@tailwindcss/postcss": "^4.1.11",
 		"@types/node": "^24.0.15",
 		"@types/react": "^18.2.15",
@@ -43,16 +45,5 @@
 	},
 	"npmConfig": {
 		"optional": false
-	},
-	"overrides": {
-		"rollup": {
-			"optionalDependencies": {
-				"@rollup/rollup-linux-x64-gnu": "4.9.5",
-				"@rollup/rollup-linux-x64-musl": "4.9.5",
-				"@rollup/rollup-darwin-x64": "4.9.5",
-				"@rollup/rollup-darwin-arm64": "4.9.5",
-				"@rollup/rollup-win32-x64-msvc": "4.9.5"
-			}
-		}
 	}
 }
