@@ -1,5 +1,5 @@
 // API Configuration
-export const API_BASE_URL = 'http://localhost:3000'
+export const API_BASE_URL = 'https://lulla-backend-production.up.railway.app'
 
 // API Endpoints
 export const API_ENDPOINTS = {
