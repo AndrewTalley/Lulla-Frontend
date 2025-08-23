@@ -6,7 +6,7 @@ import LazyImage from '../components/LazyImage'
 const Home: React.FC = () => {
   const navigate = useNavigate()
   const [ageMonths, setAgeMonths] = useState(0)
-  const [bedtimeWindow, setBedtimeWindow] = useState('')
+  const [bedtime, setBedtime] = useState('')
   const [waketime, setWaketime] = useState('')
   const [napResistance, setNapResistance] = useState(false)
   const [error, setError] = useState('')
@@ -30,7 +30,7 @@ const Home: React.FC = () => {
       return
     }
 
-    if (!bedtimeWindow) {
+    if (!bedtime) {
       setError('Please select a bedtime')
       setLoading(false)
       return
@@ -38,7 +38,7 @@ const Home: React.FC = () => {
 
     // Validate time format (HH:MM)
     const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/
-    if (!timeRegex.test(bedtimeWindow)) {
+    if (!timeRegex.test(bedtime)) {
       setError('Please select a valid bedtime in HH:MM format')
       setLoading(false)
       return
@@ -50,7 +50,7 @@ const Home: React.FC = () => {
       const result = await createSchedule({
         ageMonths,
         wakeTime: waketime,
-        bedtimeWindow,
+        bedtime,
         napResistance
       })
 
@@ -154,14 +154,14 @@ const Home: React.FC = () => {
                 </div>
 
                 <div>
-                  <label htmlFor="bedtimeWindow" className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="bedtime" className="block text-sm font-semibold text-gray-700 mb-2">
                     <span className="text-pink-500">🌙</span> Bedtime
                   </label>
                   <input
-                    id="bedtimeWindow"
+                    id="bedtime"
                     type="time"
-                    value={bedtimeWindow}
-                    onChange={(e) => setBedtimeWindow(e.target.value)}
+                    value={bedtime}
+                    onChange={(e) => setBedtime(e.target.value)}
                     required
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition-all duration-300 text-lg"
                   />
