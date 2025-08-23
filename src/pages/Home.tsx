@@ -31,7 +31,15 @@ const Home: React.FC = () => {
     }
 
     if (!bedtimeWindow) {
-      setError('Please enter a bedtime window')
+      setError('Please select a bedtime')
+      setLoading(false)
+      return
+    }
+
+    // Validate time format (HH:MM)
+    const timeRegex = /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/
+    if (!timeRegex.test(bedtimeWindow)) {
+      setError('Please select a valid bedtime in HH:MM format')
       setLoading(false)
       return
     }
@@ -63,8 +71,19 @@ const Home: React.FC = () => {
       navigate('/schedule')
     } catch (e) {
       console.error('Schedule generation error:', e)
-      const errorMessage = e instanceof Error ? e.message : String(e)
-      setError(`Failed to generate schedule: ${errorMessage}`)
+      let errorMessage = 'Failed to generate schedule'
+      
+      if (e instanceof Error) {
+        if (e.message.includes('Validation failed')) {
+          errorMessage = 'Please check your input values and try again'
+        } else if (e.message.includes('No schedule data')) {
+          errorMessage = 'No schedule data received from server'
+        } else {
+          errorMessage = e.message
+        }
+      }
+      
+      setError(errorMessage)
     } finally {
       setLoading(false)
     }
@@ -136,14 +155,13 @@ const Home: React.FC = () => {
 
                 <div>
                   <label htmlFor="bedtimeWindow" className="block text-sm font-semibold text-gray-700 mb-2">
-                    <span className="text-pink-500">🌙</span> Bedtime Window
+                    <span className="text-pink-500">🌙</span> Bedtime
                   </label>
                   <input
                     id="bedtimeWindow"
-                    type="text"
+                    type="time"
                     value={bedtimeWindow}
                     onChange={(e) => setBedtimeWindow(e.target.value)}
-                    placeholder="e.g., 19:00–20:00"
                     required
                     className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-pink-200 focus:border-pink-500 transition-all duration-300 text-lg"
                   />

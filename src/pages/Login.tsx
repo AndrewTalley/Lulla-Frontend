@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { login } from '../lib/api'
 import { API_BASE_URL, API_ENDPOINTS } from '../lib/constants'
 import { useUserStore } from '../stores/user'
@@ -7,10 +7,14 @@ import LazyImage from '../components/LazyImage'
 
 const Login: React.FC = () => {
   const navigate = useNavigate()
-  const { setHasAccess, setUser } = useUserStore()
+  const location = useLocation()
+  const { login: loginUser } = useUserStore()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+
+  // Get the redirect path from location state, or default to home page
+  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || '/'
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -26,24 +30,11 @@ const Login: React.FC = () => {
         
         if (userRes.ok) {
           const userData = await userRes.json()
-          setUser(userData)
+          // Use the user store login function
+          await loginUser(userData)
           
-          // Check subscription status
-          const res = await fetch(`${API_BASE_URL}${API_ENDPOINTS.PLANS_CHECK}`, {
-            credentials: 'include'
-          })
-          if (res.ok) {
-            const data = await res.json()
-            setHasAccess(data.active)
-            if (data.active) {
-              navigate('/')
-            } else {
-              navigate('/')
-            }
-          } else {
-            setHasAccess(false)
-            navigate('/')
-          }
+          // Navigate to the intended destination
+          navigate(from)
         } else {
           setError('Failed to get user data')
         }

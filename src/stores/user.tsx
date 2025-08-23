@@ -16,6 +16,8 @@ interface UserContextType {
   setHasAccess: (hasAccess: boolean) => void
   setSubscriptionTier: (tier: 'free' | 'basic' | 'premium' | null) => void
   refreshSubscriptionStatus: () => Promise<void>
+  login: (userData: User) => Promise<void>
+  logout: () => void
   isLoading: boolean
 }
 
@@ -49,6 +51,17 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }
 
+  const login = async (userData: User) => {
+    setUser(userData)
+    await refreshSubscriptionStatus()
+  }
+
+  const logout = () => {
+    setUser(null)
+    setHasAccess(false)
+    setSubscriptionTier(null)
+  }
+
   useEffect(() => {
     const initializeAuth = async () => {
       try {
@@ -79,6 +92,8 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setHasAccess, 
       setSubscriptionTier,
       refreshSubscriptionStatus,
+      login,
+      logout,
       isLoading 
     }}>
       {children}
