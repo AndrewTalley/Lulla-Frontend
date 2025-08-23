@@ -1,11 +1,10 @@
 import React from 'react'
-import { logout } from '../lib/api'
 import { useUserStore } from '../stores/user'
 import LazyImage from './LazyImage'
 import { API_BASE_URL, API_ENDPOINTS } from '../lib/constants'
 
 const Navbar: React.FC = () => {
-  const { user, isLoading, setUser, setHasAccess } = useUserStore()
+  const { user, isLoading, logout: logoutUser } = useUserStore()
 
 
 
@@ -29,14 +28,9 @@ const Navbar: React.FC = () => {
 
   const handleLogout = async () => {
     try {
-      const success = await logout()
-      if (success) {
-        setUser(null)
-        setHasAccess(false)
-        window.location.href = '/login'
-      } else {
-        alert('Logout failed. Please try again.')
-      }
+      await logoutUser()
+      // Logout successful, redirect to login
+      window.location.href = '/login'
     } catch (error) {
       console.error('Logout error:', error)
       alert('Something went wrong during logout.')

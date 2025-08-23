@@ -1,6 +1,6 @@
 import { API_BASE_URL, API_ENDPOINTS } from './constants'
 
-export const login = async (email: string, password: string): Promise<boolean> => {
+export const login = async (email: string, password: string): Promise<{ success: boolean; data?: any; error?: string }> => {
   try {
     const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.LOGIN}`, {
       method: 'POST',
@@ -10,14 +10,24 @@ export const login = async (email: string, password: string): Promise<boolean> =
       credentials: 'include',
       body: JSON.stringify({ email, password }),
     })
-    return response.ok
+    
+    if (response.ok) {
+      const data = await response.json()
+      return { success: true, data }
+    } else {
+      const errorData = await response.json().catch(() => ({}))
+      return { 
+        success: false, 
+        error: errorData.error || errorData.message || `HTTP ${response.status}: ${response.statusText}` 
+      }
+    }
   } catch (error) {
     console.error('Login error:', error)
-    return false
+    return { success: false, error: 'Network error occurred' }
   }
 }
 
-export const register = async (email: string, password: string): Promise<boolean> => {
+export const register = async (email: string, password: string): Promise<{ success: boolean; data?: any; error?: string }> => {
   try {
     const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.REGISTER}`, {
       method: 'POST',
@@ -27,10 +37,20 @@ export const register = async (email: string, password: string): Promise<boolean
       credentials: 'include',
       body: JSON.stringify({ email, password }),
     })
-    return response.ok
+    
+    if (response.ok) {
+      const data = await response.json()
+      return { success: true, data }
+    } else {
+      const errorData = await response.json().catch(() => ({}))
+      return { 
+        success: false, 
+        error: errorData.error || errorData.message || `HTTP ${response.status}: ${response.statusText}` 
+      }
+    }
   } catch (error) {
     console.error('Registration error:', error)
-    return false
+    return { success: false, error: 'Network error occurred' }
   }
 }
 

@@ -52,14 +52,34 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }
 
   const login = async (userData: User) => {
-    setUser(userData)
-    await refreshSubscriptionStatus()
+    try {
+      setUser(userData)
+      setHasAccess(true) // Set access to true when user logs in
+      await refreshSubscriptionStatus()
+    } catch (error) {
+      console.error('Error in login function:', error)
+      // Reset state on error
+      setUser(null)
+      setHasAccess(false)
+      throw error
+    }
   }
 
-  const logout = () => {
-    setUser(null)
-    setHasAccess(false)
-    setSubscriptionTier(null)
+  const logout = async () => {
+    try {
+      // Call the logout API
+      await fetch(`${API_BASE_URL}${API_ENDPOINTS.LOGOUT}`, {
+        method: 'POST',
+        credentials: 'include'
+      })
+    } catch (error) {
+      console.error('Error during logout:', error)
+    } finally {
+      // Always reset state
+      setUser(null)
+      setHasAccess(false)
+      setSubscriptionTier(null)
+    }
   }
 
   useEffect(() => {

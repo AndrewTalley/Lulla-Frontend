@@ -23,14 +23,20 @@ const Register: React.FC = () => {
     }
 
     try {
-      const success = await register(email, password)
-      if (success) {
+      console.log('Attempting registration with:', { email, password: '***' })
+      
+      const result = await register(email, password)
+      console.log('Registration result:', result)
+      
+      if (result.success) {
         navigate('/verify-email')
       } else {
-        setError('Registration failed. Please try again.')
+        console.error('Registration failed:', result.error)
+        setError(result.error || 'Registration failed. Please try again.')
       }
     } catch (err) {
-      setError('An error occurred. Please try again.')
+      console.error('Registration error:', err)
+      setError('An error occurred during registration. Please try again.')
     } finally {
       setIsLoading(false)
     }

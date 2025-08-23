@@ -21,8 +21,12 @@ const Login: React.FC = () => {
     setError('')
 
     try {
-      const success = await login(email, password)
-      if (success) {
+      console.log('Attempting login with:', { email, password: '***' })
+      
+      const result = await login(email, password)
+      console.log('Login result:', result)
+      
+      if (result.success) {
         // Get user data first
         const userRes = await fetch(`${API_BASE_URL}${API_ENDPOINTS.ME}`, {
           credentials: 'include'
@@ -30,19 +34,25 @@ const Login: React.FC = () => {
         
         if (userRes.ok) {
           const userData = await userRes.json()
+          console.log('User data received:', userData)
+          
           // Use the user store login function
           await loginUser(userData)
           
           // Navigate to the intended destination
           navigate(from)
         } else {
-          setError('Failed to get user data')
+          const errorText = await userRes.text()
+          console.error('Failed to get user data:', userRes.status, errorText)
+          setError('Failed to get user data after login')
         }
       } else {
-        setError('Invalid email or password')
+        console.error('Login failed:', result.error)
+        setError(result.error || 'Invalid email or password')
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred')
+      console.error('Login error:', err)
+      setError(err instanceof Error ? err.message : 'An error occurred during login')
     }
   }
 
