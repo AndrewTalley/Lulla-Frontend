@@ -9,8 +9,13 @@ export default defineConfig({
       external: [],
     },
     target: 'esnext',
+    minify: 'esbuild',
+    ssr: false
   },
   optimizeDeps: {
     exclude: ['@rollup/rollup-linux-x64-gnu']
+  },
+  ssr: {
+    noExternal: true
   }
 })
