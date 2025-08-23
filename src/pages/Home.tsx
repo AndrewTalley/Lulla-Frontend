@@ -54,16 +54,15 @@ const Home: React.FC = () => {
         napResistance
       })
 
-
-
-      if (!result || !result.schedule) {
+      // Check if we have a successful response with schedule data
+      if (!result || !result.success || !result.data || !result.data.schedule) {
         throw new Error('No schedule data received from server')
       }
 
       localStorage.setItem(
         'schedule',
         JSON.stringify({
-          schedule: result.schedule,
+          schedule: result.data.schedule,
           ageMonths
         })
       )
