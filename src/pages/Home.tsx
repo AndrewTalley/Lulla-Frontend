@@ -50,7 +50,7 @@ const Home: React.FC = () => {
       const result = await createSchedule({
         ageMonths,
         wakeTime: waketime,
-        bedtime,
+        bedtimeWindow: bedtime,
         napResistance
       })
 
